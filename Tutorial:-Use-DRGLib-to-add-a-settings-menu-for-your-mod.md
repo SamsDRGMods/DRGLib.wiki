@@ -1,5 +1,4 @@
-# Introduction
-This guide will walk you through adding a settings page for your mod using DRGLib
+# This guide is deprecated! Instead of inheriting from settingsPageBase your page should implement the LIB_I_SettingsPage. I'm working on a guide, bear with me
 
 ### Step 1: Add DRGLib to your project
 Obviously the first step is to have DRGLib included in your mod project. [This guide](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial:-Using-DRGLib-in-your-mod) can walk you through that process
