@@ -1,18 +1,29 @@
 # Introduction
 DRGLib is built to be easily upgradable and backwards compatible. This can make it slightly difficult to implement into your UE project. Hopefully this guide will help make that easier :)
 
-## Options
+## Step 1: Download the DRGLib files
+
+### 1.A Options
 There are 2 main ways to include DRGLib in your project.  
 
-- If you are starting a brand new project I'd suggest using the [DRGLibModTemplate](https://github.com/SamsDRGMods/DRGLibModTemplate). This repository is pre-formatted for easy updating.
-- If you need to add DRGLib to an existing project, continue with this guide
+- You can include the full DRGLib source in your project
+  - The main advantage to this approach is that it lets you view the source and understand how it is implemented
+  - The main disadvantage is that it will clog up your project with many objects you may not actually need
+- You can use the [DRGLib devkit files](https://github.com/SamsDRGMods/DRGLibDevkitFiles)
+  - This approach tends to be much simpler
 
-## Including DRGLib in an existing project
-### Step 1. download the source
-Download the most recent source code from [releases](https://github.com/SamsDRGMods/DRGLib/releases)
+### 1.AA Downloading the full source  
+To get the full source in your mod simply download the most recent version from the main page
 
-### Step 2. copy DRGLib into your project folder
-Grab the DRGLib folder from DRGLib UE project\Content\DRGLib and put it into the content folder of your UE project  
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/ProjectSetupGuide/DownloadSource.png?raw=true" title="How to download the DRGLib source code">
+</p>
+
+### 1.AB downloading the devkit files
+Download the most recent version from [releases](https://github.com/SamsDRGMods/DRGLibDevkitFiles/releases)
+
+## Step 2. copy DRGLib into your project folder
+Whether using the full source code or just the Devkit, from here you just need to find Content\DRGLib and copy that folder into your project's own content directory
 
 ### Step 3. Exclude DRGLib from cooking
 I suggest excluding DRGLib from the cooking in your project. You can do this in Project settings>Packaging>Packaging>Directories to never cook. The reason for this is so that the user can install DRGLib separately  
