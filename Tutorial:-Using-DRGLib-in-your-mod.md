@@ -25,8 +25,8 @@ Download the most recent version from [releases](https://github.com/SamsDRGMods/
 ## Step 2. copy DRGLib into your project folder
 Whether using the full source code or just the Devkit, from here you just need to find Content\DRGLib and copy that folder into your project's own content directory
 
-### Step 3. Exclude DRGLib from cooking
-I suggest excluding DRGLib from the cooking in your project. You can do this in Project settings>Packaging>Packaging>Directories to never cook. The reason for this is so that the user can install DRGLib separately  
+## Step 3. Exclude DRGLib from cooking
+I suggest excluding DRGLib from the cooking in your project. You can do this in Project settings>Packaging>Packaging>Directories to never cook. The reason for this is so that you don't overwrite the DRGLib files with your mod
 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/ProjectSetupGuide/DisableCooking.png?raw=true" title="How to disable cooking for the DRGLib folder">
