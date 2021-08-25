@@ -36,20 +36,24 @@ Example:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/AddPageExample.png?raw=true">
 </p>  
 
-### Step 5: Set up the functions from the interface
+## Step 5: Set up the functions from the interface
 
+Now you can use the various interface functions however you see fit for your page!
 Example:  
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/UseFunction.png?raw=true">
 </p>  
 
-# I'm like halfway done but this should help bro
 
-### Results:
+## Results:
 If all goes well your settings page should show up in the when testing your mod  
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/Results.png?raw=true">
 </p> 
 
-### Conclusion:
-I hope this guide was useful! The source code I used to make example images is available in the [TutorialSources](https://github.com/SamsDRGMods/TutorialSources) repo
+As you can see, I may have made the button a *little* too large
+
+## Conclusion:
+I hope this guide was useful! The source code I used to make example images is available in the [TutorialSources](https://github.com/SamsDRGMods/TutorialSources) repo. 
+
+If you need more info on use of specific settings page functions, check out the "AddASettingsPage" project inside tutorial sources
