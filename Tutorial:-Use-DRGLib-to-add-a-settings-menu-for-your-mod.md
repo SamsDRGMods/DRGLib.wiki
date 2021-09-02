@@ -3,7 +3,7 @@
 Obviously the first step is to have DRGLib included in your mod project. [This guide](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial:-Using-DRGLib-in-your-mod) can walk you through that process
 
 ## Step 2: Create your settings page widget
-Inside your mods folder in content, make a blueprint inheriting from "LIB_W_SettingsPageBase"  
+Inside your mods folder in content, make a new widget blueprint
 Detailed steps:  
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/makeWidget.png?raw=true">
