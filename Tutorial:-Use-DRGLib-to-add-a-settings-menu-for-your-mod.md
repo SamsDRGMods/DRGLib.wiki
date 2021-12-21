@@ -29,7 +29,6 @@ Detailed steps:
 ## Step 4: Adding your window to the shared settings page
 Inside the logic for your mod (In this case I'm putting it straight inside "InitSpacerig" Create an instance of your widget then call the DRGLib function "AddSettingsPage" to add the settings page.  
 - note: this function should only be called successfully *once*. If called additional times undesired behavior will result. It is fine to call again if it fails
-- note: it is recommended to add logic to handle when adding the settings page fails. Usually this will not happen unless your mod loads significantly faster than DRGLib for some reason  
 
 Example:  
 <p align="center">
