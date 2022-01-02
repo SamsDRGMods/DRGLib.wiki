@@ -22,7 +22,7 @@ These functions relate directly to DRGLib, helping your mod interface with it
 | Function name | IsDRGLibReady |
 | --- | --- |
 | Function Library | Content/DRGLib/Main/LIB_F_Main |
-| Output "Return Value" | Returns true if DRGLib is ready for commands relating to the managers |
+| Outputs | `ReturnValue(bool)` Returns true if DRGLib is ready for commands relating to the managers |
 
 Any function requiring a "Lib_A_MainRef" will need to wait for DRGLib to prepare the various feature managers. This function helps simplify that process. 
 
