@@ -13,11 +13,11 @@ There are a few function libraries built in to help with specific, difficult to 
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/RightClickMenu.png?raw=true">
 </p>
 
-### Uncategorized
+## Uncategorized
 
 These functions relate directly to DRGLib, helping your mod interface with it
 
-#### GetLIB_A_MainRef
+### GetLIB_A_MainRef
 
 | Function name | GetLIB_A_MainRef |
 | --- | --- |
@@ -31,7 +31,7 @@ Example usage:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Uncategorized/GetLIB_A_MainRefUsage.png?raw=true">
 </p>
 
-#### IsDRGLibReady
+### IsDRGLibReady
 
 | Function name | IsDRGLibReady |
 | --- | --- |
@@ -45,7 +45,7 @@ Example usage:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Uncategorized/IsDRGLibReadyUsage.png?raw=true">
 </p>
 
-#### ValidateLIB_A_MainRef
+### ValidateLIB_A_MainRef
 
 | Function name | ValidateLIB_A_MainRef |
 | --- | --- |
