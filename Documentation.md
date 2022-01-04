@@ -264,3 +264,36 @@ Node Usage:
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Log/AddLogEntryUsage.png?raw=true">
 </p>
+
+## Macros
+
+### FindObjectWithClass
+
+| Function name | FindObjectWithClass |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_M_BasicMacros |
+| Inputs | `Class(Object Class Reference)` The class to search for</br>`Array(Array of Object references)` The array to find the object in |
+| Outputs | `Return(Object reference)` The found object, requires casting to be useful</br>`Found(Boolean)` Whether an object was found |
+
+This macro locates an object of a specific class in an array. Useful for when an array has mixed object types.
+
+Node Usage: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Macros/FindObjectWithClassUsage.png?raw=true">
+</p>
+
+## Print
+
+### PrintString
+
+| Function name | PrintString |
+| --- | --- |
+| Function Library | Content/DRGLib/PrintFunctions/LIB_F_Print |
+| Inputs | `LIB_A_MainRef(LIB_A_Main Object Reference)`</br>`SettingsPage(UserWidget Object Reference) The settings page to add |
+
+For details on how to use this node refer to the [add a settings page tutorial](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial:-Use-DRGLib-to-add-a-settings-menu-for-your-mod)
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Print/PrintStringImage.png?raw=true">
+</p>
