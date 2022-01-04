@@ -141,7 +141,7 @@ Node Appearance:
 
 The meat and potatoes of the Input library. Sets up a custom input with DRGLib, avoiding a lot of the grunt work. If a custom action with the same name already exists in DRGLib, do nothing
 
-**Note:** OverlapBehavior is only considered when *remapping* a custom action. Initial assignment will always permit overlaps
+**Note:** OverlapBehavior is only considered in the LIB_WT_InputKeySelector. The RemapCustomActionMapping node doesn't care
 
 For full notes on usage refer to this tutorial:`InsertLinkToInputTutorial`
 
@@ -214,4 +214,33 @@ Translates an array of names into an array of strings. What else would it do wit
 Node Appearance: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/NameArrayAsStringArrayImage.png?raw=true">
+</p>
+
+### RefreshGameBindings
+
+| Function name | RefreshGameBindings |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+
+Forces the game to refresh all input bindings. Anytime "Force rebuild keymaps" is used then you need to refresh the game mappings
+
+**Note:** this node accomplishes it's goal by creating and closing an options menu widget. This probably has side effects, but whatever ¯\\\_(ツ)\_/¯
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/RefreshGameBindingsImage.png?raw=true">
+</p>
+
+### RemapCustomActionMapping
+
+| Function name | RemapCustomActionMapping |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+| Inputs | `LIB_A_MainRef(LIB_A_Main Object reference)`<br/>`ActionName(Name)` The name of the custom action<br/>`NewMapping(InputChord Structure)` The new mapping for the custom action to use |
+
+Changes a custom action mapping to use a new input chord
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/RemapCustomActionMappingImage.png?raw=true">
 </p>
