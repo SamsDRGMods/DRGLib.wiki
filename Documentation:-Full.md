@@ -53,7 +53,7 @@ Example usage:
 | Inputs | `LIB_A_MainRef(LIB_A_Main object reference)` A reference in need of validation |
 | Outputs | `ValidatedReference(LIB_A_Main object reference)` A validated reference to LIB_A_Main |
 
-**This node is intended for internal usage**
+**This node is intended for internal usage**  
 This function will take a LIB_A_Main reference and check whether it is valid. If it is not valid, the function will create a valid reference and return it
 If it is valid, then the function just returns the original input
 
@@ -112,4 +112,106 @@ This function tells you whether the game is currently accepting onscreen widgets
 Example usage: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/DRG/WidgetsAreReadyImage.png?raw=true">
+</p>
+
+## Input
+The input functions are useful to set up or read custom inputs for your mod. All inputs are handled directly through DRGLib's input manager.
+
+### ActionMappingAsChord
+
+| Function name | ActionMappingAsChord |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+| Inputs | `ActionMapping(InputActionKeyMapping Structure)` The action to be translated |
+| Outputs | `Chord(InputChord Structure)` The action translated into a chord |
+
+This function simply strips an action mapping of it's name in order to translate it into an input chord
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/ActionMappingAsChordImage.png?raw=true">
+</p>
+
+### AddCustomActionMapping
+
+| Function name | AddCustomActionMapping |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+| Inputs | `LIB_A_MainRef(LIB_A_Main Object reference)`<br/>`ActionName(Name)` The name of the custom action<br/>`DefaultChord(InputChord Structure)` The key combo needed to trigger the action by default<br/>`OverlapBehavior(LIB_E_InputOverlap Enum)` Whether/how the custom action is permitted to overlap with other inputs<br/>`ActionDescription(String)` A short description of what the action does |
+
+The meat and potatoes of the Input library. Sets up a custom input with DRGLib, avoiding a lot of the grunt work. If a custom action with the same name already exists in DRGLib, do nothing
+
+**Note:** OverlapBehavior is only considered when *remapping* a custom action. Initial assignment will always permit overlaps
+
+For full notes on usage refer to this tutorial:`InsertLinkToInputTutorial`
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/AddCustomActionMappingImage.png?raw=true">
+</p>
+
+
+### ChordAsActionMapping
+
+| Function name | ChordAsActionMapping |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+| Inputs | `ActionName(Name)`The name to add to the chord</br>`InputChord(InputChord Structure)`The chord to convert to an action mapping |
+| Outputs | `ActionMapping(InputActionMapping Structure)` The translated chord |
+
+Adds a name to an Input Chord in order to translate it into an Action Mapping
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/ChordAsActionMappingImage.png?raw=true">
+</p>
+
+### FindConflictingInputs
+
+| Function name | FindConflictingInputs |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+| Inputs | `LIB_A_MainRef(LIB_A_Main Object reference)`<br/>`Ignore(Name)` A single action to ignore when searching<br/>`Chord(InputChord Structure)` The Chord/key to search for overlapping actions |
+| Outputs | `CustomActions(Array of LIB_S_CustomInputStruct Structures` All custom actions that conflict with the input chord</br>`GameActions(Array of Names)` All base game actions that conflict with the input chord |
+
+Searches through the input settings to find all actions that use the same or similar keys as the input chord
+
+Behavior differs slightly between game and custom actions
+`Game actions:` Considered as overlapping if the same key is used. Modifier keys not considered
+`Custom actions:` Only considered as overlapping if the full input chord matches, modifiers included
+This is due to the fact that game actions do not allow modifier keys at all
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/FindConflictingInputsImage.png?raw=true">
+</p>
+
+### FindCustomAction
+
+| Function name | FindCustomAction |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+| Inputs | `LIB_A_MainRef(LIB_A_Main Object reference)`<br/>`ActionName(Name)` The name of the custom action |
+| Outputs | `CustomActions(LIB_S_CustomInputStruct Structure` The found action |
+
+Searches through the custom action settings for an action with a specific name, then returns the found action
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/FindCustomActionImage.png?raw=true">
+</p>
+
+### NameArrayAsStringArray
+
+| Function name | NameArrayAsStringArray |
+| --- | --- |
+| Function Library | Content/DRGLib/InputFunctions/LIB_F_Input |
+| Inputs | `Array{Array of Names)` The name array to be translated |
+| Outputs | `StringArray(Array of Strings)` The translated array |
+
+Translates an array of names into an array of strings. What else would it do with a name like that \:P
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/NameArrayAsStringArrayImage.png?raw=true">
 </p>
