@@ -63,3 +63,53 @@ Node appearance:
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Uncategorized/ValidateLIB_A_MainRefImage.png?raw=true">
 </p>
+
+## DRG
+These functions provide some useful interfacing with Deep Rock Galactic in specific ways
+
+### GetLocalPlayerController
+
+| Function name | GetLocalPlayerController |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_F_Main |
+| Outputs | `ReturnValue(PlayerController object reference)` Returns the local player controller |
+
+This function gets the local player controller (i.e. the one controlled on this PC). 
+
+Note this returns the player *controller*, not the Dwarf actor. To get a reference to that you can use "Get Controlled Pawn" off of the PlayerController reference
+
+Example usage: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/DRG/GetLocalPlayerControllerUsage.png?raw=true">
+</p>
+
+### IsOnSpacerig
+
+| Function name | IsOnSpacerig |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_F_Main |
+| Inputs | `WorldContextObject(Object reference)` A world context to perform the function from |
+| Outputs | `IsOnSpacerig(bool)` Returns true if on the Spacerig |
+
+This function can be used to determine whether the current game level is the Spacerig.
+
+Note: "Self" is usually the WorldContextObject you want
+
+Example usage: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/DRG/IsOnSpacerigUsage.png?raw=true">
+</p>
+
+### WidgetsAreReady
+
+| Function name | WidgetsAreReady |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_F_Main |
+| Outputs | `Ready(bool)` Returns true if widgets can be placed onscreen |
+
+This function tells you whether the game is currently accepting onscreen widgets. While initially loading into a level, it is not possible to add widgets to the viewport. Using a simple loop like the recommended usage of "IsDRGLibReady" will let you wait until the viewport is ready
+
+Example usage: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/DRG/WidgetsAreReadyImage.png?raw=true">
+</p>
