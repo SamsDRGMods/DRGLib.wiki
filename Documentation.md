@@ -4,7 +4,7 @@ Welcome to the DRGLib documentation! This page is always a WIP, but I'll do my b
 The source used to generate reference images can be found at [the TutorialSources repo, under the Documentation project](https://github.com/SamsDRGMods/TutorialSources/tree/main/DRGLibTutorials/Documentation)
 
 # General usage
-A quick intro on DRGLib usage, including wtf I mean be "Feature managers" and how to get a LIB_A_MainRef
+In order to implement DRGLib as part of your mod, you'll first need to install it. You can find a tutorial for that [here]()
 
 # Function Libraries
 ## Intro
