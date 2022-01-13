@@ -9,6 +9,7 @@ There are 2 main ways to include DRGLib in your project.
 - You can include the full DRGLib source in your project
   - The main advantage to this approach is that it lets you view the source and understand how it is implemented
   - The main disadvantage is that it will clog up your project with many objects you may not actually need
+  - _If you don't know what it means to "Dummy" a game blueprint, I highly recommend going with the devkit_
 - You can use the [DRGLib devkit files](https://github.com/SamsDRGMods/DRGLibDevkitFiles)
   - This approach tends to be much simpler
 
