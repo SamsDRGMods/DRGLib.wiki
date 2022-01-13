@@ -365,6 +365,7 @@ Truth table:
 | A="b"<br/>B="a" | True |
 | A="a"<br/>B="b" | False |
 | A="a"<br/>B="A" | True |
+| 
 
 Node Appearance: 
 <p align="center">
