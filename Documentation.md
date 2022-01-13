@@ -335,7 +335,7 @@ Node Appearance:
 | Function Library | Content/DRGLib/SettingsUI/LIB_F_SettingsFunctions |
 | Inputs | `LIB_A_MainRef(LIB_A_Main Object Reference)`<br/>`SettingsPage(UserWidget Object Reference)` The settings page to add |
 
-For details on how to use this node refer to the [add a settings page tutorial](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial:-Use-DRGLib-to-add-a-settings-menu-for-your-mod)
+For details on how to use this node refer to the [add a settings page tutorial](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial-Use-DRGLib-to-add-a-settings-menu-for-your-mod)
 
 Node Appearance: 
 <p align="center">
@@ -365,9 +365,70 @@ Truth table:
 | A="b"<br/>B="a" | True |
 | A="a"<br/>B="b" | False |
 | A="a"<br/>B="A" | True |
-| 
+| A="aa"<br/>B="a" | True |
+| A="Aa"<br/>B="a" | False |
 
 Node Appearance: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/CompareStringImage.png?raw=true">
+</p>
+
+### ObjectInsertIntoSortedArray
+
+| Function name | ObjectInsertIntoSortedArray |
+| --- | --- |
+| Function Library | Content/DRGLib/Sorting/LIB_F_Sort |
+| Inputs | `ObjectArray(Array of Object References)`<br/>`ObjectToInsert(Object Reference)`<br/>`SortInterface(LIB_I_SortInterface)` Any object that utilizes the LIB_I_SortInterface |
+
+Inserts an object into a sorted array at it's proper location. If the array is unsorted there's no telling where the object will go
+
+Implemented through a clumsy binary search. But it works so that's what matters
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/ObjectInsertIntoSortedArrayImage.png?raw=true">
+</p>
+
+### ObjectQuickSort
+
+| Function name | ObjectQuickSort |
+| --- | --- |
+| Function Library | Content/DRGLib/Sorting/LIB_F_Sort |
+| Inputs | `ObjectArray(Array of Object References)`<br/>`SortInterface(LIB_I_SortInterface)` Any object that utilizes the LIB_I_SortInterface |
+
+Sorts an array of objects with the quickSort algorithm
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/ObjectQuickSortImage.png?raw=true">
+</p>
+
+### StringInsertIntoSortedArray
+
+| Function name | StringInsertIntoSortedArrayImage |
+| --- | --- |
+| Function Library | Content/DRGLib/Sorting/LIB_F_Sort |
+| Inputs | `StringArray(Array of Strings)`<br/>`StringToInsert(String)` |
+
+Inserts a String into a sorted array at it's proper location. If the array is unsorted there's no telling where the String will go
+
+Implemented through a clumsy binary search. But it works so that's what matters
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/StringInsertIntoSortedArrayImage.png?raw=true">
+</p>
+
+### StringInsertIntoSortedArray
+
+| Function name | StringInsertIntoSortedArrayImage |
+| --- | --- |
+| Function Library | Content/DRGLib/Sorting/LIB_F_Sort |
+| Inputs | `StringArray(Array of Strings)` |
+
+Sorts an array of strings with the quicksort algorithm
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/StringQuickSortImage.png?raw=true">
 </p>
