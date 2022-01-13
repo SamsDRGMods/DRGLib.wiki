@@ -341,3 +341,32 @@ Node Appearance:
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Settings/AddSettingsPageImage.png?raw=true">
 </p>
+
+## Sort
+
+### SubFunctions
+
+__Everything in the SubFunctions category is intended for INTERNAL usage.__
+
+### CompareString
+
+| Function name | CompareString |
+| --- | --- |
+| Function Library | Content/DRGLib/Sorting/LIB_F_Sort |
+| Inputs | `A(String)`<br/>`B(String)` |
+| Outputs | `A>B(Boolean)` |
+
+Allows you to compare two strings alphabetically. Case sensitive.
+
+Truth table:
+| Comparison | Result |
+| --- | --- |
+| A="a"<br/>B="a" | False |
+| A="b"<br/>B="a" | True |
+| A="a"<br/>B="b" | False |
+| A="a"<br/>B="A" | True |
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/CompareStringImage.png?raw=true">
+</p>
