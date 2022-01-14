@@ -3,12 +3,19 @@ Welcome to the DRGLib documentation! This page is always a WIP, but I'll do my b
 
 The source used to generate reference images can be found at [the TutorialSources repo, under the Documentation project](https://github.com/SamsDRGMods/TutorialSources/tree/main/DRGLibTutorials/Documentation)
 
-# General usage
-In order to implement DRGLib as part of your mod, you'll first need to install it. You can find a tutorial for that [here](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial;-Using-DRGLib-in-your-mod)
+# General usage tips
+- In order to implement DRGLib as part of your mod, you'll first need to install it. You can find a tutorial for that [here](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial;-Using-DRGLib-in-your-mod)
+
+- Many functions require a [LIB_A_MainRef](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full#getlib_a_mainref). These functions make use of the feature managers and so will need to [wait for DRGLib to be ready](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full#isdrglibready)
+
+- Any function *not* requiring a LIB_A_MainRef will be callable before DRGLib is ready
+
+- There are quite a few useful widget templates used in DRGLib. Check the [TutorialSources repo under the UIExamples project](https://github.com/SamsDRGMods/TutorialSources/tree/main/DRGLibTutorials/UIExamples) for examples of usage with source code included
 
 # Function Libraries
+
 ## Intro
-There are a few function libraries built in to help with specific, difficult to manage tasks, as well as interface with the game in a useful way. They are separated into categories, as listed in the image below
+There are a few function libraries built in to help with specific, difficult to manage tasks, as well as interface with the game in a useful way. They are separated into categories, as listed in the image below. All of these functions should be callable from any actor
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/RightClickMenu.png?raw=true">
 </p>
@@ -267,6 +274,37 @@ Node Usage:
 
 ## Misc
 
+These functions don't deserve their own category, usually because they're one-offs without any relatives
+
+### AddDraggableWindow
+
+| Function name | AddDraggableWindow |
+| --- | --- |
+| Function Library | Content/DRGLib/DraggableWindow/LIB_F_DraggableWindow |
+| Inputs | `LIB_A_MainRef(LIB_A_Main Object Reference)`<br/>`Widget(UserWidget object reference)` The widget to put inside the window<br/>`DesiredPosition(Vector2D Structure)` The position to place the window onscreen<br/>`Alignment(Vector2D Structure)` How to align the window against the desired position<br/>`StartingWindowSize(Vector2D Structure)` How big the window should be when originally placed<br/>`IsResizable(Boolean)` Whether we allow the window to be resized by the end user. <br/>`WindowName(Text)` The name to appear in the title bar of the window |
+| Outputs | `Window(LIB_W_DraggableWindow Object Reference)` The generated window|
+
+This function generates and places a draggable window on screen
+
+`DesiredPosition` and `StartingWindowSize` will both treat values from 0-1 as *fractions* of the total viewport size. This is per-axis, so it's possible to do something like `StartingWindowSize=[200,0.5]`, with those values representing a window that is *half* of the total height of the viewport while only being 200 slate units wide
+
+`Alignment` Will always treat the inputed value as a fraction of total window size
+
+`IsResizable` Handles whether the user is allowed to resize the window. This will *not* block the SetWindowSize function. Accomplished by showing/hiding the appropriate buttons
+
+`Widget` is your custom widget you wish to place inside the draggable window
+
+The below diagram explains the relations between the different variables. If you're familiar with CanvasPanels, think of DesiredPosition as the anchor point
+
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Diagrams/WindowPlacementDiagram.png?raw=true">
+</p>
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/AddDraggableWindowImage.png?raw=true">
+</p>
+
 ### DateTimeToString
 
 | Function name | DateTimeToString |
@@ -290,10 +328,12 @@ For example, a string like `D:M:Y h.m.s` would return a result similar to `1:13:
 
 Node Appearance: 
 <p align="center">
-<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Macros/FindObjectWithClassUsage.png?raw=true">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/DateTimeToStringImage.png?raw=true">
 </p>
 
 ## Macros
+
+Macros are distinctly different from function libraries, but serve a similar purpose so I'm putting them here
 
 ### FindObjectWithClass
 
@@ -343,6 +383,8 @@ Node Appearance:
 </p>
 
 ## Sort
+
+These functions deal with sorting arrays and keeping them sorted. Why isn't this built in for UE blueprints? Good question!
 
 ### SubFunctions
 
@@ -432,3 +474,79 @@ Node Appearance:
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/StringQuickSortImage.png?raw=true">
 </p>
+
+# Interfaces
+
+## LIB_I_SettingsPage
+
+This interface deals with communicating your settings page's name and other useful info with the Settings Feature Manager. In order for it to work properly your widget will have to implement the interface
+
+### GetPageInfo
+
+| Function name | GetPageInfo |
+| --- | --- |
+| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
+| Outputs | `Name(String)` The name of the settings page<br/>`Subtitle(String)` The page's subtitle  |
+
+In the example listed below, the settings page returned `Page="My settings page" `and `Subtitle="made by ya boi Sammy Ammy"`
+
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/Results.png?raw=true">
+</p> 
+
+### PageOpened
+
+| Function name | PageOpened |
+| --- | --- |
+| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
+
+This function is called every time your page is opened. Useful for populating widget values or the like
+
+### PageClosed
+
+| Function name | PageClosed |
+| --- | --- |
+| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
+
+This function is called every time your page is closed. Useful for telling your page to save values
+
+### GetPageCategory
+
+| Function name | GetPageCategory |
+| --- | --- |
+| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
+| Outputs | `Category(Array of Strings)` |
+
+This function allows you to say what category your function is in. In the example below, the settings page returned `Category=[Tutorial]`
+
+Categories go from most to least significant. For instance, the category for the log settings page is `[DRGLib,Log]`
+
+__You aren't required to return anything, a page does not have to be inside a category__
+
+__It is possible for a page and a category to have the same name and be in the same place. In that case they will merge. You can observe this in the DRGLib page__
+
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/Results.png?raw=true">
+</p> 
+
+## LIB_I_Sort
+
+### CompareFunction
+
+| Function name | CompareFunction |
+| --- | --- |
+| Interface | Content/DRGLib/Sorting/LIB_I_Sort |
+| Inputs | `A(Object Reference)`</br>`B(Object Reference)` |
+| Outputs | `A>B(Boolean)` |
+
+This function is what lets the object sorting function lib work. 
+
+[ObjectQuickSort](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full#objectquicksort) and [ObjectInsertIntoSortedArray](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full#objectinsertintosortedarray) will need an input that implements this function
+
+The below image shows an example of how to use this to compare two objects
+
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Interfaces/LIB_I_Sort/CompareFunctionUsage.png?raw=true">
+</p> 
+
+
