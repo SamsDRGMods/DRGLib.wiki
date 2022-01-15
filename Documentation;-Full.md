@@ -288,7 +288,7 @@ This function generates and places a draggable window on screen
 
 `DesiredPosition` and `StartingWindowSize` will both treat values from 0-1 as *fractions* of the total viewport size. This is per-axis, so it's possible to do something like `StartingWindowSize=[200,0.5]`, with those values representing a window that is *half* of the total height of the viewport while only being 200 slate units wide
 
-`Alignment` Will always treat the inputed value as a fraction of total window size
+`Alignment` Will always treat the inputed value as a fraction of the window's initial size onscreen
 
 `IsResizable` Handles whether the user is allowed to resize the window. This will *not* block the SetWindowSize function. Accomplished by showing/hiding the appropriate buttons
 
@@ -550,3 +550,56 @@ The below image shows an example of how to use this to compare two objects
 </p> 
 
 
+
+# Objects
+
+## Intro
+
+There are a few objects in DRGLib that your mod may interact directly with, like the LIB_A_Main or LIB_W_DraggableWindow
+
+## LIB_A_Main
+
+This object is responsible for spawning all of DRGLib's feature managers, as well as providing a single place in order to get references to those specific feature managers
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| `ManagerMasterList` | Array of LIB_A_ManagerParent Class references |  This array stores the class of each feature manager, so that LIB_A_Main knows what it needs to spawn |
+| `ActiveManagers` | Array of LIB_A_ManagerParent Object references | This variable stores each spawned feature manager. Using FindObjectWithClass lets the function libraries use this variable effectively |
+| `DRGLibIsReady` | Boolean | You'll never guess |
+
+### Events
+
+| Event name | Inputs | Description |
+| --- | --- | --- |
+| `Event BeginPlay` | | Spawns each feature manager listed in `ManagerMasterList` |
+| `ChildInitComplete` | | As each feature manager finishes its loading sequence, they'll call this event. When the final feature manager is finished loading, `DRGLibIsReady` is set to true and `InitComplete` is called |
+
+### Event Dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| `InitComplete` | | Called when DRGLib has finished loading. In order to get optimal response time after DRGLib is finished it's recommended to attach to this event dispatcher (But one frame probably won't ever make a difference) |
+
+## LIB_W_DraggableWindow
+
+This object allows you to place a slick draggable window on screen to hold a popup widget or something like that
+
+### Variables
+**This table does not include widgets**
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| `LIB_A_WindowManagerRef` | LIB_A_WindowManager Object reference | |
+| `SavedPosition` | Vector2D Structure | The previous position of the window. Usually used after collapsing an expanded window |
+| `InitialAlignment` | Vector2D Structure | How to align the window around the starting position |
+| `SavedWindowSize` | Vector2D Structure | The previous size of the window. Usually used after collapsing an expanded window |
+| `IsResizable` | Boolean | Stores whether the window is allowed to be resized by the user |
+| `ActivelyResizing` | Boolean | True while the user is resizing the window with the corner button |
+| `WindowName` | Text | The name printed at the top of the window |
+| `MinWindowSize` | Vector2D Structure | The minimum size of the window. Set to [200,100] by default |
+| `WidgetRef` | UserWidget Object reference | The widget placed inside the window |
+| `WindowIsActive` | Boolean | Whether the window is currently "Active" (Onscreen or momentarily hidden while a game menu is open) |
+
+### Functions
