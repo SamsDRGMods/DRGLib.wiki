@@ -254,8 +254,6 @@ Node Appearance:
 
 ## Log
 
-So begins the "Why did I make a category if there's only one function in it?" section of the documentation
-
 ### AddLogEntry
 
 | Function name | AddLogEntry |
@@ -270,6 +268,21 @@ Entry format: `LogSeverity` + ": " + `Prefix` + ": " + `LogEntry`
 Node Usage: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Log/AddLogEntryUsage.png?raw=true">
+</p>
+
+### AddLogEntryRaw
+
+| Function name | AddLogEntryRaw |
+| --- | --- |
+| Function Library | Content/DRGLib/LoggingFunctions/LIB_F_Log |
+| Inputs | `LIB_A_MainRef(LIB_A_Main Object reference)`<br/>`LogSeverity(LIB_E_LogSeverity Enum)` The severity level of the log entry<br/>`LogEntry(String)` The log entry |
+
+Adds a log entry without any fancy formatting, outside of a newline being added.
+Usefull if you're dumping a lot of info all at once and don't want to worry about those dang prefixes
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Log/AddLogEntryRawImage.png?raw=true">
 </p>
 
 ## Misc
@@ -300,9 +313,9 @@ The below diagram explains the relations between the different variables. If you
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Diagrams/WindowPlacementDiagram.png?raw=true">
 </p>
 
-Node Appearance: 
+Example usage: 
 <p align="center">
-<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/AddDraggableWindowImage.png?raw=true">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/AddDraggableWindowUsage.png?raw=true">
 </p>
 
 ### DateTimeToString
@@ -603,3 +616,57 @@ This object allows you to place a slick draggable window on screen to hold a pop
 | `WindowIsActive` | Boolean | Whether the window is currently "Active" (Onscreen or momentarily hidden while a game menu is open) |
 
 ### Functions
+
+#### OnMouseButtonDown
+
+This function is used to detect when the window has been interacted with, and also determines whether a drag has been detected on the title bar to move the window around
+
+#### OnDragDetected
+
+This function handles all the logic related to starting the window movement and ending it.
+
+#### RepositionWindow
+
+| Function name | RepositionWindow |
+| --- | --- |
+| Inputs | `Target`</br>`DesiredPosition(Vector2D Structure)`</br>`Alignment(Vector2D Structure)` |
+
+This function repositions the window in the viewport. 
+When inputing a desired position from 0-1 it is treated as a fraction of the total viewport size
+
+Alignment is how the window aligns relative to the desired position
+
+**How position and alignment are used**
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Diagrams/WindowPlacementDiagram.png?raw=true">
+</p>
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_DraggableWindow/RepositionWindowImage.png?raw=true">
+</p>
+
+#### MoveBackOnscreen
+
+| Function name | MoveBackOnScreen |
+| --- | --- |
+| Inputs | `Target` |
+
+Checks whether the window is off-screen, and moves it back on screen if so
+
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_DraggableWindow/MoveBackOnscreenImage.png?raw=true">
+</p>
+
+#### SetWindowSize
+
+| Function name | SetWindowSize |
+| --- | --- |
+| Inputs | `Target`</br>`NewSize(Vector2D Structure)` |
+
+Resizes the window. When fed a value from 0-1, it is treated as a percentage of the total Viewport size. Otherwise, it's treated as slate units
+
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_DraggableWindow/SetWindowSize.png?raw=true">
+</p>
