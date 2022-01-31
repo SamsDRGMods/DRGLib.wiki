@@ -24,6 +24,22 @@ There are a few function libraries built in to help with specific, difficult to 
 
 These functions relate directly to DRGLib, helping your mod interface with it
 
+### GetDRGLibVersion
+
+| Function name | GetDRGLibVersion |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_F_Main |
+| Outputs | `Major(Integer)`</br>`Minor(Integer)`</br>`Patch(Integer)`</br>`FormattedString(String)` |
+
+This function gets the currently installed version of DRGLib. Honestly not super useful outside of DRGLib itself, but hey knock yourself out
+
+FormattedString outputs as `Major`+`.`+`Minor`+`.`+`Patch`
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Uncategorized/GetDRGLibVersionImage.png?raw=true">
+</p>
+
 ### GetLIB_A_MainRef
 
 | Function name | GetLIB_A_MainRef |
@@ -335,13 +351,57 @@ This node is designed to let you easily convert a DateTime object into readable 
 | `h` | Hour of the day |
 | `m` | Minute of the hour |
 | `s` | Second of the minute |
+| `n` | Millisecond of the second |
 | `\` | Escape character |
 
-For example, a string like `D:M:Y h.m.s` would return a result similar to `1:13:2022 2.56.35`. If you want to include characters that are also keys in your output string, simply use the escape character. E.G. `T\he bell dot\h toll h` would return something like `The bell doth toll 2` 
+For example, a string like `D:M:Y h.m.s` would return a result similar to `01:13:2022 02.56.35`. If you want to include characters that are also keys in your output string, simply use the escape character. E.G. `T\he bell dot\h toll h` would return something like `The bell doth toll 02` 
+
+Time entries will have leading zeroes to ensure a constant length
 
 Node Appearance: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/DateTimeToStringImage.png?raw=true">
+</p>
+
+### IntToStringWithLeadingZeroes
+
+| Function name | IntToStringWithLeadingZeroes |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_F_Main |
+| Inputs | `Int(Integer)`</br>`SignificantFigures(Integer)` |
+| Outputs | `ReturnValue(String)` A string with the leading zeroes added|
+
+This node allows for placing the leading zeroes in front of an integer to make sure it looks good on screen. 
+
+For example, an input of `Int=34` and `SignificantFigures=5` would return `00034`
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/IntToStringWithLeadingZeroesImage.png?raw=true">
+</p>
+
+### TimeSpanToString
+
+| Function name | TimeSpanToString |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_F_Main |
+| Inputs | `Format(String)` A string reflecting your desired format<br/>`TimeSpan(Timespan Structure)` The timespan you wish to format |
+| Outputs | `ReturnValue(String)` A string with all keys replaced by the proper values from the TimeSpan input|
+
+This node is designed to let you easily convert a DateTime object into readable text through a key value system
+| Key | Value |
+| --- | --- |
+| `h` | Hours |
+| `m` | Minutes off the hour |
+| `s` | Seconds off the minute |
+| `n` | Milliseconds off the second |
+| `\` | Escape character |
+
+Similar to DateTimeToString, but for a timespan structure
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/TimeSpanToStringImage.png?raw=true">
 </p>
 
 ## Macros
@@ -403,6 +463,8 @@ These functions deal with sorting arrays and keeping them sorted. Why isn't this
 
 __Everything in the SubFunctions category is intended for INTERNAL usage.__
 
+Call them if you want, but they really aren't much use on their own. They all get called by the main sorting functions so they can do their jobs
+
 ### CompareString
 
 | Function name | CompareString |
@@ -426,6 +488,20 @@ Truth table:
 Node Appearance: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/CompareStringImage.png?raw=true">
+</p>
+
+### FloatQuickSort
+
+| Function name | FloatQuickSort |
+| --- | --- |
+| Function Library | Content/DRGLib/Sorting/LIB_F_Sort |
+| Inputs | `FloatArray(Array of Strings)` |
+
+Sorts an array of floats with the quicksort algorithm
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/FloatQuickSortImage.png?raw=true">
 </p>
 
 ### ObjectInsertIntoSortedArray
@@ -474,9 +550,9 @@ Node Appearance:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/StringInsertIntoSortedArrayImage.png?raw=true">
 </p>
 
-### StringInsertIntoSortedArray
+### StringQuickSort
 
-| Function name | StringInsertIntoSortedArrayImage |
+| Function name | StringQuickSort |
 | --- | --- |
 | Function Library | Content/DRGLib/Sorting/LIB_F_Sort |
 | Inputs | `StringArray(Array of Strings)` |
@@ -486,6 +562,41 @@ Sorts an array of strings with the quicksort algorithm
 Node Appearance: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/StringQuickSortImage.png?raw=true">
+</p>
+
+## Watches
+
+### AddDebugWatch
+
+| Function name | AddDebugWatch |
+| --- | --- |
+| Function Library | Content/DRGLib/Debug/LIB_F_Watch |
+| Inputs | `LIB_A_MainRef(LIB_A_Main object reference)`</br>`WatchDisplayName(String)` The name of the watch</br>`Category(Array of Strings)` The category of the watch</br>`Description(String)` A short description of what the watch does. Currently used only in the ActiveWatches settings page, and will likely stay that way</br>`VariableTypeColor(LIB_DEB_E_VariableType Enum)` What type of variable this is. Used ONLY to select a preset color, has no change on how Watch is tracked</br>`ColorOverride(LinearColor Structure)` If the preset colors are too limiting, you can enter any LinearColor here</br>`UseOverride(Boolean)` Whether or not we want to use the provided color override. |
+| Outputs | `CreatedValueHolder(LIB_DEB_O_ValueHolder Object reference)` The value holder allowing you to pass the watches' value to DRGLib |
+
+Adds a Debug Watch to DRGLib. 
+
+- **Colors are used only when the watch is added to the HUD**
+- **In order to simplify storage of HUD settings, your watch is uniquely identified by its combination of category and name. While there is technically nothing stopping you from having two watches with the same name/category, it is not recommended**
+
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Watch/AddDebugWatchImage.png?raw=true">
+</p>
+
+### DumpAllWatchesToLog
+
+| Function name | DumpAllWatchesToLog |
+| --- | --- |
+| Function Library | Content/DRGLib/Debug/LIB_F_Watch |
+| Inputs | `LIB_A_MainRef(LIB_A_Main object reference)` |
+
+Requests an update from every Debug Watch and prints them to the log
+
+Node Appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Watch/DumpAllWatchesToLogImage.png?raw=true">
 </p>
 
 # Interfaces
