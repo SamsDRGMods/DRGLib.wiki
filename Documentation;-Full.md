@@ -439,22 +439,6 @@ Node Appearance:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Print/PrintStringImage.png?raw=true">
 </p>
 
-## Settings
-
-### AddSettingsPage
-
-| Function name | AddSettingsPage |
-| --- | --- |
-| Function Library | Content/DRGLib/SettingsUI/LIB_F_SettingsFunctions |
-| Inputs | `LIB_A_MainRef(LIB_A_Main Object Reference)`<br/>`SettingsPage(UserWidget Object Reference)` The settings page to add |
-
-For details on how to use this node refer to the [add a settings page tutorial](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial-Use-DRGLib-to-add-a-settings-menu-for-your-mod)
-
-Node Appearance: 
-<p align="center">
-<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Settings/AddSettingsPageImage.png?raw=true">
-</p>
-
 ## Sort
 
 These functions deal with sorting arrays and keeping them sorted. Why isn't this built in for UE blueprints? Good question!
@@ -600,58 +584,6 @@ Node Appearance:
 </p>
 
 # Interfaces
-
-## LIB_I_SettingsPage
-
-This interface deals with communicating your settings page's name and other useful info with the Settings Feature Manager. In order for it to work properly your widget will have to implement the interface
-
-### GetPageInfo
-
-| Function name | GetPageInfo |
-| --- | --- |
-| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
-| Outputs | `Name(String)` The name of the settings page<br/>`Subtitle(String)` The page's subtitle  |
-
-In the example listed below, the settings page returned `Page="My settings page" `and `Subtitle="made by ya boi Sammy Ammy"`
-
-<p align="center">
-<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/Results.png?raw=true">
-</p> 
-
-### PageOpened
-
-| Function name | PageOpened |
-| --- | --- |
-| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
-
-This function is called every time your page is opened. Useful for populating widget values or the like
-
-### PageClosed
-
-| Function name | PageClosed |
-| --- | --- |
-| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
-
-This function is called every time your page is closed. Useful for telling your page to save values
-
-### GetPageCategory
-
-| Function name | GetPageCategory |
-| --- | --- |
-| Interface | Content/DRGLib/SettingsUI/LIB_I_SettingsPage |
-| Outputs | `Category(Array of Strings)` |
-
-This function allows you to say what category your function is in. In the example below, the settings page returned `Category=[Tutorial]`
-
-Categories go from most to least significant. For instance, the category for the log settings page is `[DRGLib,Log]`
-
-__You aren't required to return anything, a page does not have to be inside a category__
-
-__It is possible for a page and a category to have the same name and be in the same place. In that case they will merge. You can observe this in the DRGLib page__
-
-<p align="center">
-<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/AddASettingsMenuGuide/Results.png?raw=true">
-</p> 
 
 ## LIB_I_Sort
 
