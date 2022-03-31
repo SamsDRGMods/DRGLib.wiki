@@ -94,7 +94,7 @@ These functions provide some useful interfacing with Deep Rock Galactic in speci
 
 | Function name | GetLocalPlayerController |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_F_Main |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_F_DRG |
 | Outputs | `ReturnValue(PlayerController object reference)` Returns the local player controller |
 
 This function gets the local player controller (i.e. the one controlled on this PC). 
@@ -110,13 +110,10 @@ Example usage:
 
 | Function name | IsOnSpacerig |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_F_Main |
-| Inputs | `WorldContextObject(Object reference)` A world context to perform the function from |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_F_DRG |
 | Outputs | `IsOnSpacerig(bool)` Returns true if on the Spacerig |
 
 This function can be used to determine whether the current game level is the Spacerig.
-
-Note: "Self" is usually the WorldContextObject you want
 
 Example usage: 
 <p align="center">
@@ -127,14 +124,29 @@ Example usage:
 
 | Function name | WidgetsAreReady |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_F_Main |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_F_DRG |
 | Outputs | `Ready(bool)` Returns true if widgets can be placed onscreen |
 
-This function tells you whether the game is currently accepting onscreen widgets. While initially loading into a level, it is not possible to add widgets to the viewport. Using a simple loop like the recommended usage of "IsDRGLibReady" will let you wait until the viewport is ready
+This function tells you whether the game is currently accepting onscreen widgets. While initially loading into a level, it is not possible to add widgets to the viewport. 
 
 Example usage: 
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/DRG/WidgetsAreReadyImage.png?raw=true">
+</p>
+
+## DRG > Mods
+
+### GetModVersion
+
+| Function name | GetModVersion |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_F_Main |
+| Inputs | `ModID(String)` The modID of the mod we want to check (Can be found on ModIO page) |
+| Outputs | `Version(String)` Returns the version string that the game has installed for that ModID |
+
+Node appearance: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/DRG/Mods/GetModVersionImage.png?raw=true">
 </p>
 
 ## Input
@@ -423,6 +435,20 @@ Node Usage:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Macros/FindObjectWithClassUsage.png?raw=true">
 </p>
 
+### WaitForWidgetsReady
+
+| Function name | WaitForWidgetsReady |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_M_BasicActorMacros |
+| Outputs | `Now(exec)` Fires immediately<br/>`WidgetsReady(exec)` Fires when widgets are ready to be added to the viewport |
+
+A simple loop to spin until the viewport accepts widgets
+
+Node Usage: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Macros/WaitForWidgetsReadyUsage.png?raw=true">
+</p>
+
 ## Print
 
 ### PrintString
@@ -457,7 +483,9 @@ Call them if you want, but they really aren't much use on their own. They all ge
 | Inputs | `A(String)`<br/>`B(String)` |
 | Outputs | `A>B(Boolean)` |
 
-Allows you to compare two strings alphabetically. Case sensitive.
+Allows you to compare two strings alphabetically. Case insensetive.
+
+Under the hood strings are converted to lowercase then compare the Unicode numbers per character. So this should in theory sort any set of strings, but no promises on how it will handle non-english text
 
 Truth table:
 | Comparison | Result |
@@ -465,9 +493,9 @@ Truth table:
 | A="a"<br/>B="a" | False |
 | A="b"<br/>B="a" | True |
 | A="a"<br/>B="b" | False |
-| A="a"<br/>B="A" | True |
+| A="a"<br/>B="A" | False |
 | A="aa"<br/>B="a" | True |
-| A="Aa"<br/>B="a" | False |
+| A="Aa"<br/>B="a" | True |
 
 Node Appearance: 
 <p align="center">
