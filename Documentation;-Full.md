@@ -633,7 +633,15 @@ The below image shows an example of how to use this to compare two objects
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Interfaces/LIB_I_Sort/CompareFunctionUsage.png?raw=true">
 </p> 
 
+## LIB_I_DRGLib
 
+### DRGLibStartupComplete
+
+| Function name | CompareFunction |
+| --- | --- |
+| Interface | Content/DRGLib/Sorting/LIB_I_Sort |
+| Inputs | `A(Object Reference)`</br>`B(Object Reference)` |
+| Outputs | `A>B(Boolean)` |
 
 # Objects
 
@@ -658,13 +666,13 @@ This object is responsible for spawning all of DRGLib's feature managers, as wel
 | Event name | Inputs | Description |
 | --- | --- | --- |
 | `Event BeginPlay` | | Spawns each feature manager listed in `ManagerMasterList` |
-| `ChildInitComplete` | | As each feature manager finishes its loading sequence, they'll call this event. When the final feature manager is finished loading, `DRGLibIsReady` is set to true and `InitComplete` is called |
+| `ChildInitComplete` | | As each feature manager finishes its loading sequence, they'll call this event. When the final feature manager is finished loading, `DRGLibIsReady` is set to true, `InitComplete` is called, and DRGLib will call DRGLibStartupComplete on any actor implementing LIB_I_DRGLib |
 
 ### Event Dispatchers
 
 | Name | Inputs | Description |
 | --- | --- | --- |
-| `InitComplete` | | Called when DRGLib has finished loading. In order to get optimal response time after DRGLib is finished it's recommended to attach to this event dispatcher (But one frame probably won't ever make a difference) |
+| `InitComplete` | | Called when DRGLib has finished loading. If you require optimal response time for your mod you can bind to this dispatcher after you establish that DRGLib is not ready |
 
 ## LIB_DEB_O_ValueHolder
 
@@ -769,3 +777,85 @@ Node appearance
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_DraggableWindow/SetWindowSize.png?raw=true">
 </p>
+
+## Widget Templates
+
+### LIB_W_WidgetTemplateBase
+
+## Structures
+
+### LIB_S_ColorElementModifier
+
+| Value | Type | Description |
+| --- | --- | --- |
+| ModifyType | LIB_E_ModifyType | How this color element should be modified |
+| ModifyValue | Float | How much to modify the element by |
+
+### LIB_S_ColorModifier
+
+| Value | Type | Description |
+| --- | --- | --- |
+| UseOverride | Boolean | Whether to skip the normal modify process and just use the `OverrideColor` |
+| OverrideColor | LinearColor | The color we use if `UseOverride` is true |
+| HueModifier | LIB_S_ColorElementModifier | How we should modify the hue of a color |
+| SaturationModifier | LIB_S_ColorElementModifier | Defines how to modify the Saturation of a color |
+| ValueModifier | LIB_S_ColorElementModifier | Defines how to modify the value of a color |
+| AlphaModifier | LIB_S_ColorElementModifier | Defines how to modify the alpha of a color |
+
+This stuct is used by `LIB_W_WidgetTemplateBase`'s `ModifyColor` function to decide how to treat the base color
+
+### LIB_S_CustomInputStruct
+
+| Value | Type | Description |
+| ActionName | Name | The name of the action |
+| ActionChord | InputChord structure | The button(s) to press to activate the action |
+| OverlapBehavior | LIB_E_InputOverlap | Whether this action should overlap with any other inputs |
+
+This struct is used mostly by LIB_A_InputManager to manage custom input actions
+
+## Enumerations
+
+### LIB_E_InputOverlap
+
+| Enumerators |
+| --- |
+| AllowOverlaps |
+| OverlapCustomOnly |
+| OverlapGameOnly |
+| NoOverlaps |
+
+Governs how the input manager should handle a given custom input in relation to overlapping inputs from the game
+
+### LIB_E_LogSeverity
+
+| Enumerators |
+| --- | 
+| Error |
+| Warning |
+| Info |
+| VerboseOnly |
+| InfoNoPrint |
+
+Governs how a given log entry is labelled, and whether it is printed to the screen (Based on user settings of course)
+
+### LIB_E_ModifyType
+
+| Enumerators |
+| --- |
+| Set |
+| Add |
+| Multiply |
+
+Governs how a given Element of a color should be modified
+
+### LIB_E_SpinboxState
+
+| Enumerators |
+| --- |
+| Idle |
+| EditingText |
+| Dragging |
+| DraggingSkipNudge |
+| MouseDown |
+
+Used by LIB_WT_Spinbox to keep track of it's current state
