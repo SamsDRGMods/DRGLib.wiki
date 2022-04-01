@@ -657,16 +657,7 @@ This object is responsible for spawning all of DRGLib's feature managers, as wel
 
 | Variable name | Variable type | Description |
 | --- | --- | --- |
-| `ManagerMasterList` | Array of LIB_A_ManagerParent Class references |  This array stores the class of each feature manager, so that LIB_A_Main knows what it needs to spawn |
 | `ActiveManagers` | Array of LIB_A_ManagerParent Object references | This variable stores each spawned feature manager. Using FindObjectWithClass lets the function libraries use this variable effectively |
-| `DRGLibIsReady` | Boolean | You'll never guess |
-
-### Events
-
-| Event name | Inputs | Description |
-| --- | --- | --- |
-| `Event BeginPlay` | | Spawns each feature manager listed in `ManagerMasterList` |
-| `ChildInitComplete` | | As each feature manager finishes its loading sequence, they'll call this event. When the final feature manager is finished loading, `DRGLibIsReady` is set to true, `InitComplete` is called, and DRGLib will call DRGLibStartupComplete on any actor implementing LIB_I_DRGLib |
 
 ### Event Dispatchers
 
@@ -700,37 +691,13 @@ This function allows you to set the current value of the watch. Honestly, I don'
 
 | Name | Inputs | Description |
 | --- | --- | --- |
-| `RequestNewValue` | `ValueHolder(LIB_DEB_O_ValueHolder Object reference (By ref))` | This dispatcher is called by DRGLib when a watch needs to be updated. Will be called once a frame while a watch is in the active debug HUD, or whenever the user requests a dump of all watches |
+| `RequestNewValue` | `ValueHolder(LIB_DEB_O_ValueHolder Object reference )` | This dispatcher is called by DRGLib when a watch needs to be updated. Will be called once a frame while a watch is in the active debug HUD, or whenever the user requests a dump of all watches |
 
 ## LIB_W_DraggableWindow
 
 This object allows you to place a slick draggable window on screen to hold a popup widget or something like that
 
-### Variables
-**This table does not include widgets**
-
-| Variable name | Variable type | Description |
-| --- | --- | --- |
-| `LIB_A_WindowManagerRef` | LIB_A_WindowManager Object reference | |
-| `SavedPosition` | Vector2D Structure | The previous position of the window. Usually used after collapsing an expanded window |
-| `InitialAlignment` | Vector2D Structure | How to align the window around the starting position |
-| `SavedWindowSize` | Vector2D Structure | The previous size of the window. Usually used after collapsing an expanded window |
-| `IsResizable` | Boolean | Stores whether the window is allowed to be resized by the user |
-| `ActivelyResizing` | Boolean | True while the user is resizing the window with the corner button |
-| `WindowName` | Text | The name printed at the top of the window |
-| `MinWindowSize` | Vector2D Structure | The minimum size of the window. Set to [200,100] by default |
-| `WidgetRef` | UserWidget Object reference | The widget placed inside the window |
-| `WindowIsActive` | Boolean | Whether the window is currently "Active" (Onscreen or momentarily hidden while a game menu is open) |
-
 ### Functions
-
-#### OnMouseButtonDown
-
-This function is used to detect when the window has been interacted with, and also determines whether a drag has been detected on the title bar to move the window around
-
-#### OnDragDetected
-
-This function handles all the logic related to starting the window movement and ending it.
 
 #### RepositionWindow
 
@@ -739,7 +706,7 @@ This function handles all the logic related to starting the window movement and 
 | Inputs | `Target`</br>`DesiredPosition(Vector2D Structure)`</br>`Alignment(Vector2D Structure)` |
 
 This function repositions the window in the viewport. 
-When inputing a desired position from 0-1 it is treated as a fraction of the total viewport size
+When inputting a desired position from 0-1 it is treated as a fraction of the total viewport size
 
 Alignment is how the window aligns relative to the desired position
 
@@ -778,44 +745,233 @@ Node appearance
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_DraggableWindow/SetWindowSize.png?raw=true">
 </p>
 
-## Widget Templates
+## LIB_W_WidgetTemplateBase
 
-### LIB_W_WidgetTemplateBase
+This object is the base for all of the widget templates, and all functions inside it are used by those templates in some way
 
-## Structures
+### Variables
 
-### LIB_S_ColorElementModifier
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| `TooltipDelay` | Float | How long before the tooltip is shown when hovering a compatible widget template |
+| `TooltipModifier` | LIB_S_ColorModifier | The base color of the tooltip |
+| `TooltipBackgroundModifier` | LIB_S_ColorModifier | How to modify the base tooltip color to make the background |
+| `TooltipTextModifier` | LIB_S_ColorModifier | How to modify the base tooltip color to make the text |
+
+### Events
+
+| Event name | Inputs | Description |
+| --- | --- | --- |
+| PreConstruct | `IsDesignTime(boolean)` | Calls `UpdateWidgetStyle`. Overridden by many templates so that they can accurately color themselves in the editor |
+| Construct | | Calls `UpdateWidgetStyle` |
+
+### Functions
+
+#### UpdateWidgetStyle
+
+| Function Name | UpdateWidgetStyle
+| --- | --- |
+
+Provides a standard function for each WidgetTemplate to override
+
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_WidgetTemplateBase/UpdateWidgetStyleImage.png?raw=true">
+</p>
+
+#### GetForegroundColor
+
+| FunctionName | GetForegroundColor |
+| --- | --- |
+| Inputs | `Widget(UserWidget object reference)` |
+| Outputs | `ForegroundColor(LinearColor structure)` |
+
+Scours the widget hierarchy for the foreground color the widget input inherits 
+
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_WidgetTemplateBase/GetForegroundColorImage.png?raw=true">
+</p>
+
+#### GetTooltipWidget
+
+| FunctionName | GetTooltipWidget |
+| --- | --- |
+| Outputs | `ReturnValue(Widget Object reference)` |
+
+Creates a new LIB_WT_Tooltip using the tooltip text of the widget. Used as a binding for GetTooltipWidget in most WidgetTemplates
+
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_WidgetTemplateBase/GetTooltipWidgetImage.png?raw=true">
+</p>
+
+#### ModifyColor
+
+| FunctionName | ModifyColor |
+| --- | --- |
+| Inputs | `Base(LinearColor structure)`</br>`Modifier(LIB_S_ColorModifier structure)` |
+| Outputs | `ModifiedColor(LinearColor structure)` |
+
+Modifies the base color by the modifier input. Used to allow for a consistent style for a widget (E.G. the border should be 70% as bright as the center)
+
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_WidgetTemplateBase/ModifyColorImage.png?raw=true">
+</p>
+
+#### ModifyElement
+
+| FunctionName | ModifyElement |
+| --- | --- |
+| Inputs | `Base(Float)`</br>`Modifier(LIB_S_ColorElementModifier structure)` |
+| Outputs | `ModifiedValue(Float)` |
+
+Modifies a float using the parameters defined by `Modifier` (e.g. setting it to 0.5 or adding 20 to it) 
+
+Node appearance
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/Objects/LIB_W_WidgetTemplateBase/ModifyElementImage.png?raw=true">
+</p>
+
+#### GetParentUserWidget
+
+| FunctionName | GetParentUserWidget |
+| --- | --- |
+| Inputs | `Target(Widget object reference)` |
+| Outputs | `UserWidget(UserWidget object reference)` |
+
+Returns the parent user widget in the hierarchy. Used by GetForegroundColor in order to locate the correct color
+
+# Widget Templates
+
+## LIB_WT_Button
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| ButtonText | Text | The text to put inside the button |
+| ClickedModifier | LIB_S_ColorModifier | The modifier to use when the button is pressed |
+| HoveredModifier | LIB_S_ColorModifier | The modifier to use while the button is hovered with a mouse |
+| TextModifier | LIB_S_ColorModifier | The modifier to use for the text |
+| FontSize | Integer | |
+
+### Event dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnClicked | | Called every time the button is clicked |
+
+## LIB_WT_Checkbox
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| ClickedModifier | LIB_S_ColorModifier | The modifier to use when the checkbox is clicked |
+| HoveredModifier | LIB_S_ColorModifier | The modifier to use while the checkbox is hovered with the mouse |
+
+### Functions
+
+#### GetIsChecked
+
+| Function name | GetIsChecked |
+| --- | --- |
+| Outputs | `IsChecked(Boolean)` |
+
+Return whether the checkbox is currently checked
+
+#### ToggleCheckedState
+
+| Function name | ToggleCheckedState |
+| --- | --- |
+
+Toggles the current checkbox state, and plays the animation
+
+#### SetIsChecked
+
+| Function name | SetIsChecked |
+| --- | --- |
+| Inputs | `NewIsChecked(Boolean)` |
+
+Sets whether the checkbox is checked, skipping any animations
+
+### Event dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnClicked | `IsChecked(Boolean)` | Called every time the checkbox is clicked |
+
+## LIB_WT_ColorPicker
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| SelectedColor | LinearColor structure | Best used to set the default value from the widget editor, use getter and setter functions otherwise |
+| MenuBackgroundModifier | LIB_S_ColorModifier | The modifier to use to define the background color of the color picker menu |
+| OpacityChangeable | Boolean | Whether the opacity should be allowed to be changed through the widget |
+
+### Functions
+
+#### SetSelectedColor
+
+| Function name | SetSelectedColor |
+| --- | --- |
+| Inputs | `NewColor(LinearColor structure)` |
+
+Sets the selected color and updates displayed values to match
+
+#### GetSelectedColor
+
+| Function name | GetSelectedColor |
+| --- | --- |
+| Outputs | `SelectedColor(LinearColor structure)` |
+
+Gets whatever color is currently selected
+
+### Event dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnChangesConfirmed | `SelectedColor(LinearColor structure)` | Called when the user finishes selecting a new color |
+
+# Structures
+
+## LIB_S_ColorElementModifier
 
 | Value | Type | Description |
 | --- | --- | --- |
 | ModifyType | LIB_E_ModifyType | How this color element should be modified |
 | ModifyValue | Float | How much to modify the element by |
 
-### LIB_S_ColorModifier
+## LIB_S_ColorModifier
 
 | Value | Type | Description |
 | --- | --- | --- |
 | UseOverride | Boolean | Whether to skip the normal modify process and just use the `OverrideColor` |
 | OverrideColor | LinearColor | The color we use if `UseOverride` is true |
-| HueModifier | LIB_S_ColorElementModifier | How we should modify the hue of a color |
+| HueModifier | LIB_S_ColorElementModifier | Defines how to modify the hue of a color |
 | SaturationModifier | LIB_S_ColorElementModifier | Defines how to modify the Saturation of a color |
 | ValueModifier | LIB_S_ColorElementModifier | Defines how to modify the value of a color |
 | AlphaModifier | LIB_S_ColorElementModifier | Defines how to modify the alpha of a color |
 
 This stuct is used by `LIB_W_WidgetTemplateBase`'s `ModifyColor` function to decide how to treat the base color
 
-### LIB_S_CustomInputStruct
+## LIB_S_CustomInputStruct
 
 | Value | Type | Description |
+| --- | --- | --- |
 | ActionName | Name | The name of the action |
 | ActionChord | InputChord structure | The button(s) to press to activate the action |
 | OverlapBehavior | LIB_E_InputOverlap | Whether this action should overlap with any other inputs |
 
 This struct is used mostly by LIB_A_InputManager to manage custom input actions
 
-## Enumerations
+# Enumerations
 
-### LIB_E_InputOverlap
+## LIB_E_InputOverlap
 
 | Enumerators |
 | --- |
@@ -826,7 +982,7 @@ This struct is used mostly by LIB_A_InputManager to manage custom input actions
 
 Governs how the input manager should handle a given custom input in relation to overlapping inputs from the game
 
-### LIB_E_LogSeverity
+## LIB_E_LogSeverity
 
 | Enumerators |
 | --- | 
@@ -838,7 +994,7 @@ Governs how the input manager should handle a given custom input in relation to 
 
 Governs how a given log entry is labelled, and whether it is printed to the screen (Based on user settings of course)
 
-### LIB_E_ModifyType
+## LIB_E_ModifyType
 
 | Enumerators |
 | --- |
@@ -848,7 +1004,7 @@ Governs how a given log entry is labelled, and whether it is printed to the scre
 
 Governs how a given Element of a color should be modified
 
-### LIB_E_SpinboxState
+## LIB_E_SpinboxState
 
 | Enumerators |
 | --- |
