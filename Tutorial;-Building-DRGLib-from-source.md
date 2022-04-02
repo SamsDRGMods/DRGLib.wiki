@@ -111,4 +111,4 @@ Once you've fixed config.ini, you can try the some of the following:
  - Run CookUEProject.bat, then PackageMod.bat
    - This will place a DRGLib.pak inside the Temp folder that is generated
  - Run QuickTestMod.bat
-   - This will automatically move DRGLib into your local mod testing folder to make testing quick and easy
+   - This will automatically compile and move DRGLib into your local mod testing folder to make testing quick and easy
