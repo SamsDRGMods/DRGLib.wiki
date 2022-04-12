@@ -17,4 +17,4 @@ To do this you'll first need to [build DRGLib from the source](https://github.co
 
 
 
-[^1]:Does one person count as a team? Asking for a friend
+[^1]: Does one person count as a team? Asking for a friend
