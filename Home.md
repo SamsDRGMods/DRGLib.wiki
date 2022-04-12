@@ -4,4 +4,4 @@ Welcome to the DRGLib wiki!
 - Visit the [Docs page](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full) for an explanation of how each function, object, and interface for DRGLib is used
 
 
- If you find an error in the wiki, please contact me on Github(@Samamstar), or on discord (Samamstar#3262)
+ If you find an error in the wiki, please place an issue using the documentation tag

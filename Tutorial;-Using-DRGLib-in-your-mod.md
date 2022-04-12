@@ -33,6 +33,8 @@ When using the full source you will ALSO need the following folders:
 
 These folders contain dummies of some of the Game's functions and objects, and are required for the full source to allow you to package properly
 
+You will also need to include dummies of the Game's header files in your project. Note that some of the headers have been modified in DRGLib to allow Blueprints to access values they otherwise would not be able to. To do this you can just copy over the whole Source/ folder next to content
+
 ## Step 3. Exclude DRGLib from cooking
 I suggest excluding DRGLib from the cooking in your project. You can do this in Project settings>Packaging>Packaging>Directories to never cook. The reason for this is so that you don't overwrite the DRGLib files with your mod
 

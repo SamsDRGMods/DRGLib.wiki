@@ -65,6 +65,9 @@ Open another "Git bash" terminal and run the command `git submodule update --ini
 ### 2.c
 Open the folder "Automation" and run that batch file "RemakeSymlink" as administrator
 
+**Note**
+If you have symlinks enabled in git then you shouldn't have to do this, but it can't hurt to do. If you want to check if it's required see if DRGLib UE Project/Content/ModHub is a file or folder link (It should be a folder link)
+
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/BuildSource/MakeSymlink.png?raw=true">
 </p>

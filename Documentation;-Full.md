@@ -3,15 +3,6 @@ Welcome to the DRGLib documentation! This page is always a WIP, but I'll do my b
 
 The source used to generate reference images can be found at [the TutorialSources repo, under the Documentation project](https://github.com/SamsDRGMods/TutorialSources/tree/main/DRGLibTutorials/Documentation)
 
-# General usage tips
-- In order to implement DRGLib as part of your mod, you'll first need to install it. You can find a tutorial for that [here](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial;-Using-DRGLib-in-your-mod)
-
-- Many functions require a [LIB_A_MainRef](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full#getlib_a_mainref). These functions make use of the feature managers and so will need to [wait for DRGLib to be ready](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full#isdrglibready)
-
-- Any function *not* requiring a LIB_A_MainRef will be callable before DRGLib is ready
-
-- There are quite a few useful widget templates used in DRGLib. Check the [TutorialSources repo under the UIExamples project](https://github.com/SamsDRGMods/TutorialSources/tree/main/DRGLibTutorials/UIExamples) for examples of usage with source code included
-
 # Function Libraries
 
 ## Intro
@@ -930,6 +921,91 @@ Sets the selected color and updates displayed values to match
 | Outputs | `SelectedColor(LinearColor structure)` |
 
 Gets whatever color is currently selected
+
+### Event dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnChangesConfirmed | `SelectedColor(LinearColor structure)` | Called when the user finishes selecting a new color |
+
+## LIB_WT_Combobox
+
+The LIB_WT_Combobox is a custom implementation of a Combobox widget.
+
+Internally it stores an array of options, and an index of the selected option. Upon clicking the "Header" it opens a popup menu with a list of available options. When clicking an option it is selected. 
+
+It is possible for no item to be selected. In that case the stored item index is -1
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| DefaultOptions | Array of Strings | Used to initially populate the combobox |
+| TextModifier | LIB_S_ColorModifier | The color of all text in the combobox |
+| HoverModifier | LIB_S_ColorModifier | Used both when hovering the header and items in the menu |
+| ClickModifier | LIB_S_ColorModifier | Used both when hovering the header and items in the menu |
+| HeaderModifier | LIB_S_ColorModifier | Used for the background of the header "The main button you see when nothing else is visible |
+| ActiveItemModifier | LIB_S_ColorModifier | The modifier for whichever item in the menu is selected |
+| InactiveItemModifier | LIB_S_ColorModifier | The modifier for every item not selected |
+| MenuBGModifier | LIB_S_ColorModifier | The modifier used for the menu Background. Seen mostly under the scroll bar, or when items are transparent |
+| FontSize | Integer | |
+
+### Functions
+
+#### AddOption
+
+| Function name | AddOption |
+| --- | --- |
+| Inputs | `Option(String)` |
+
+Adds a new option to the combobox
+
+#### ClearOptions
+
+| Function name | ClearOptions |
+| --- | --- |
+
+Completely removes every option from the combobox
+
+#### ClearSelection
+
+| Function name | ClearSelection |
+| --- | --- |
+
+Sets the currently selected index to -1
+
+#### IsOpen
+
+| Function name | IsOpen |
+| --- | --- |
+| Outputs | `Open(Boolean)` |
+
+Returns whether the Combobox is currently open
+
+### RemoveOption
+
+| Function name | RemoveOption |
+| --- | --- |
+| Inputs | `Option(String)` |
+
+Removes every instance of the selected option from the Combobox while preserving the selected option using SetSelectedOption
+
+#### RemoveIndex
+
+| Function name | RemoveIndex |
+| --- | --- |
+
+Removes the option at a given index of the Combobox. If this index is the selected index; reset selected index to -1
+
+#### SetSelectedOption
+
+| Function name | SetSelectedOption |
+| --- | --- |
+| Inputs | `Option(String)`</br>`CallSelectionChanged(Boolean)` |
+
+Sets the selected option to `Option`. If `Option` is not found in the Combobox options, then set selected index to -1
+
+Will not call `UserChangedSelection` unless 
 
 ### Event dispatchers
 
