@@ -1005,13 +1005,72 @@ Removes the option at a given index of the Combobox. If this index is the select
 
 Sets the selected option to `Option`. If `Option` is not found in the Combobox options, then set selected index to -1
 
-Will not call `UserChangedSelection` unless 
+Will not call `UserChangedSelection` unless `CallSelectionChanged` is True
+
+#### GetSelectedOption
+
+| Function name | GetSelectedOption |
+| --- | --- |
+| Outputs | `Option(String)` |
+
+Gets the currently selected option, or "" if no option is selected
+
+#### SetSelectedIndex
+
+| Function name | SetSelectedIndex |
+| --- | --- |
+| Inputs | `Index(Integer)`</br>`CallSelectionChanged(Boolean)` |
+
+Sets the selected Index to `Index`. If `Index` is out of range(-1 to Options length-1), do nothing
+
+Will not call `UserChangedSelection` unless `CallSelectionChanged` is True
+
+#### GetSelectedIndex
+
+| Function name | GetSelectedIndex |
+| --- | --- |
+| Outputs | `ReturnValue(Integer)` |
+
+Returns the index of the selected option, or -1 if no option is selected
+
+#### GetOptions
+
+| Function name | GetOptions |
+| --- | --- |
+| Outputs | `Options(Array of Strings)` |
+
+Returns the array of available options for the combobox
+
+#### SetOptions
+
+| Function name | SetOptions |
+| --- | --- |
+| Inputs | `Options(Array of Strings)`</br>`CallSelectionChanged(Boolean)` |
+
+Completely replaces the options available in the combobox and sets the selected index to -1
+
+Will not call `UserChangedSelection` unless `CallSelectionChanged` is True
+
+#### UpdateDisplayedValues
+
+| Function name | UpdateDisplayedValues |
+| --- | --- |
+
+Makes sure that the header and menu have the correct options displayed. Called by all the setter functions automatically
+
+#### RegenerateOptions
+
+| Function name | RegenerateOptions |
+| --- | --- |
+
+Just calls UpdateDisplayedValues. Is included for legacy compatibility from before the Combobox redesign
 
 ### Event dispatchers
 
 | Name | Inputs | Description |
 | --- | --- | --- |
-| OnChangesConfirmed | `SelectedColor(LinearColor structure)` | Called when the user finishes selecting a new color |
+| UserChangedSelection | `SelectedItem(String)` | Called when the user changes their selection |
+| OnOpening | | Called when the user opens the combobox |
 
 # Structures
 
