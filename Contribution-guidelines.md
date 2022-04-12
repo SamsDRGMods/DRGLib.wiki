@@ -1,4 +1,4 @@
-Need a feature added to DRGLib and the regular dev team[^1] isn't fast enough? Try adding it yourself!
+Need a feature added to DRGLib and the regular dev team [^1] isn't fast enough? Try adding it yourself!
 
 To do this you'll first need to [build DRGLib from the source](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial;-Building-DRGLib-from-source)
 
@@ -14,7 +14,5 @@ To do this you'll first need to [build DRGLib from the source](https://github.co
     - Adding a new pin to a function
     - Adding new variables to an object
     - Making a non-pure function pure (But not the inverse)
-
-
 
 [^1]: Does one person count as a team? Asking for a friend
