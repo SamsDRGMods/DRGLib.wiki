@@ -628,11 +628,31 @@ The below image shows an example of how to use this to compare two objects
 
 ### DRGLibStartupComplete
 
-| Function name | CompareFunction |
+| Function name | DRGLibStartupComplete |
 | --- | --- |
-| Interface | Content/DRGLib/Sorting/LIB_I_Sort |
-| Inputs | `A(Object Reference)`</br>`B(Object Reference)` |
-| Outputs | `A>B(Boolean)` |
+| Interface | Content/DRGLib/Main/LIB_I_DRGLib |
+| Inputs | `LIB_A_MainReference(LIB_A_Main Actor Reference)` |
+
+Guaranteed to call only once, and after DRGLib is ready. Best used to set up anything in your mod that relies on DRGLib being ready with a LIB_A_Main Reference, like custom inputs or debug watches
+
+## LIB_I_TreeViewCustomWidget
+
+### DataObjectSet
+
+| Function name | DataObjectSet |
+| --- | --- |
+| Interface | Content/DRGLib/UITemplates/TreeView/LIB_I_TreeViewCustomWidget |
+| Inputs | `NewDataObject(LIB_O_TreeViewDataObject reference)` |
+
+Called whenever a new data object is assigned to this widget
+
+### UpdateStyle
+
+| Function name | UpdateStyle |
+| --- | --- |
+| Interface | Content/DRGLib/UITemplates/TreeView/LIB_I_TreeViewCustomWidget |
+
+Called whenever the TreeView updates it's own style and recommends that custom widgets update their own style as well
 
 # Objects
 
@@ -777,7 +797,7 @@ Node appearance
 | Inputs | `Widget(UserWidget object reference)` |
 | Outputs | `ForegroundColor(LinearColor structure)` |
 
-Scours the widget hierarchy for the foreground color the widget input inherits 
+Scours the widget hierarchy for the foreground color the widget input inherits
 
 Node appearance
 <p align="center">
@@ -1113,6 +1133,272 @@ Updates the state of the widget to match the held variables
 | --- | --- |
 
 Toggles the expansion state of the area, playing the appropriate animations
+
+## LIB_WT_ImageButton
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| Image | Texture2D |  |
+| TargetImageSize | Vector2D | |
+| ImageModifier | LIB_S_ColorModifier | |
+| ButtonModifier | LIB_S_ColorModifier | |
+| ClickedModifier | LIB_S_ColorModifier | |
+| HoveredModifier | LIB_S_ColorModifier | |
+
+### Event dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnClicked | | Called when the button is pressed |
+
+## LIB_WT_InputKeySelector
+
+This widget template is used to set and keep track of a DRGLib custom input. By simply including it in your UI you can create a custom input, or you can go through some manual setup using the DRGLib Input function library
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| ActionName | Name | The action tracked by this IKS |
+| DefaultAction | LIB_S_CustomInputStruct | Holds data for the custom input to create a default action if no existing action is found |
+| ClickedModifier | LIB_S_ColorModifier | |
+| HoveredModifier | LIB_S_ColorModifier | |
+| TextModifier | LIB_S_ColorModifier | |
+| FailedRemapModifier | LIB_S_ColorModifier | Used by the warning popup when an attempted remap is not permitted by the overlap behavior |
+| RemapWarningModifier | LIB_S_ColorModifier | Used by the warning popup when a remap succeeds but will overlap some other actions |
+| FontSize | Integer | |
+
+### Functions
+
+#### ResetSelectedKey
+
+| Function name | ToggleExpansion |
+| --- | --- |
+
+Checks the current mapping for `ActionName` and sets the IKS to match
+
+## LIB_WT_IntSlider
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| MaxValue | Integer | The maximum value the slider can hold |
+| BackfillModifier | LIB_S_ColorModifier | The color used to fill behind the handle |
+| BackgroundModifier | LIB_S_ColorModifier | The color used to fill the background of the slider |
+| HandleModifier | LIB_S_ColorModifier | The color used for the handle |
+
+### Functions
+
+#### SetSelectedValue
+
+| Function name | SetSelectedValue |
+| --- | --- |
+| Inputs | `NewSelectedValue(Integer)` |
+
+#### UpdateDisplayedValues
+
+| Function name | UpdateDisplayedValues |
+| --- | --- |
+
+Updates the state of the visuals to match the stored variables
+
+#### GetSelectedValue
+
+| Function name | GetSelectedValue |
+| --- | --- |
+| Outputs | `SelectedValue(Integer)` |
+
+## LIB_WT_Slider
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| BackfillModifier | LIB_S_ColorModifier | The color used to fill behind the handle |
+| BackgroundModifier | LIB_S_ColorModifier | The color used to fill the background of the slider |
+| HandleModifier | LIB_S_ColorModifier | The color used for the handle |
+
+### Functions
+
+#### SetPercent
+
+| Function name | SetPercent |
+| --- | --- |
+| Inputs | FillPercent |
+
+Sets the fill percent of the slider
+
+#### UpdateDisplayedValues
+
+| Function name | UpdateDisplayedValues |
+| --- | --- |
+
+Updates the state of the visuals to match the stored variables
+
+### Event dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnValueChanged | `FillPercent(Float)` | Called whenever the slider is dragged |
+
+## LIB_WT_Spinbox
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| MinValue | Float | The minimum value the Spinbox is allowed to store |
+| Value | Float | The currently held value of the Spinbox |
+| MaxValue | Float | The maximum value the Spinbox is allowed to store |
+| NudgeMultiplier | Float | How much the Spinbox should change by when nudging |
+| DragMultiplier | Float | An additional multiplier used while the user is dragging the Spinbox to nudge the value |
+| BorderModifier | LIB_S_ColorModifier |  |
+| BackgroundModifier | LIB_S_ColorModifier |  |
+| FillModifier | LIB_S_ColorModifier |  |
+| TextModifier | LIB_S_ColorModifier |  |
+| HoveredModifier | LIB_S_ColorModifier |  |
+| FontSize | Integer |  |
+
+### Functions
+
+#### GetCurrentValue
+
+| Function name | GetCurrentValue |
+| --- | --- |
+| Outputs | `Value(Float)` |
+
+#### SetCurrentValue
+
+| Function name | SetCurrentValue |
+| --- | --- |
+| Inputs | `NewValue(Float)` |
+
+#### NudgeCurrentValue
+
+| Function name | NudgeCurrentValue |
+| --- | --- |
+| Inputs | `NudgeAmount(Float)` |
+| Outputs | `NewValue(Float)` |
+
+"Nudges" the current value of the Spinbox by `NudgeAmount`*`NudgeMultiplier`
+
+#### UpdateDisplayedValues
+
+| Function name | UpdateDisplayedValues |
+| --- | --- |
+
+Updates the state of the visuals to match the stored variables
+
+### Event Dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnValueChanged | `InValue(Float)` | Called whenever the Spinbox is dragged |
+| OnValueCommitted | `InValue(Float)` | Called whenever the value is committed (And the user is not actively dragging it) |
+
+## LIB_WT_Textbox
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| StartingHintText | Text | The hint text used for the textbox at the start |
+| FontSize | Integer |  |
+| BackgroundModifier | LIB_S_ColorModifier |  |
+| TextModifier | LIB_S_ColorModifier |  |
+| BorderModifier | LIB_S_ColorModifier |  |
+
+### Functions
+
+#### GetText
+
+| Function name | CurrentText |
+| --- | --- |
+| Outputs | `CurrentText(Text)` |
+
+#### SetText
+
+| Function name | SetText |
+| --- | --- |
+| Inputs | `NewText(Text)` |
+
+#### SetHintText
+
+| Function name | SetHintText |
+| --- | --- |
+| Inputs | `NewHintText(Text)` |
+
+### Event Dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| OnTextChanged | `Text(Text)` | Called while typing new text |
+| OnTextCommitted | `Text(Text)` | Called when the user finished typing text and unselects the text box |
+
+## LIB_WT_TreeView
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| DepthMultiplier | Float | How far to the right each step of a nested object moves |
+| FontSize | Integer |  |
+| HoveredModifier | LIB_S_ColorModifier |  |
+| ClickedModifier | LIB_S_ColorModifier |  |
+| BackgroundModifier | LIB_S_ColorModifier |  |
+| ExpansionArrowModifier | LIB_S_ColorModifier |  |
+| TextModifier | LIB_S_ColorModifier |  |
+| CustomWidgetModifier | LIB_S_ColorModifier | The modifier used to set the foreground color of custom widgets |
+| CustomWidgetClass | User Widget Class | The widget that is generated for each data object |
+
+### Functions
+
+#### AddItem
+
+| Function name | AddItem |
+| --- | --- |
+| Inputs | `ObjectToAdd(Object Reference)`</br>`Category(Array of Strings)`</br>`EntryName(String)` |
+
+#### RemoveItem
+
+| Function name | RemoveItem |
+| --- | --- |
+| Inputs | `ObjectToRemove(Object Reference)` |
+
+#### ClearList
+
+| Function name | CurrentText |
+| --- | --- |
+| Inputs | `ObjectToRemove(Object Reference)` |
+
+### Event Dispatchers
+
+| Name | Inputs | Description |
+| --- | --- | --- |
+| ItemClicked | `Object(Object Object Reference)` |  |
+| CustomWidgetGenerated | `WidgetRef(User Widget Object Reference)` |  |
+
+## LIB_WT_WarningPopup
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| FontSize | Integer |  |
+| TextModifier | LIB_S_ColorModifier |  |
+| BackgroundModifier | LIB_S_ColorModifier |  |
+| BorderModifier | LIB_S_ColorModifier |  |
+
+### Functions
+
+#### DisplayWarning
+
+| Function name | DisplayWarning |
+| --- | --- |
+| Inputs | `PopupText(Text)`</br>`PopupColor(LinearColor)`</br>`Duration(Float)` |
 
 # Structures
 
