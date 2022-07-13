@@ -102,16 +102,13 @@ Tada! You can officially start messing around with and/or viewing the DRGLib sou
 ## Step 5: Compiling/deploying
 Once you're done admiring the source code, you can test DRGLib locally by using some of the batch files in "Automation"
 
-The first time you run one it will likely ask you to fix config.ini. This will be different depending on how you have your files arranged. On my machine, config.ini looks like this:
+The first time you run one it will likely ask you to fix your configs. This will be different depending on how you have your files arranged. On my machine, localConfig.ini looks like this:
 ```
-ProjectFile=..\DRGLib UE Project\FSD.uproject
-UnrealEngineLocation=C:\Program Files\Epic Games\UE_4.25\
-ModName=DRGLib
-SteamInstall=E:\SteamLibrary\steamapps\common\Deep Rock Galactic\
+UnrealEngineLocation=C:\Program Files (x86)\Epic Games\UE_4.27\
+SteamInstall=C:\Program Files (x86)\Steam\steamapps\common\Deep Rock Galactic\
 ```
 
-Once you've fixed config.ini, you can try the some of the following:
- - Run CookUEProject.bat, then PackageMod.bat
-   - This will place a DRGLib.pak inside the Temp folder that is generated
- - Run QuickTestMod.bat
-   - This will automatically compile and move DRGLib into your local mod testing folder to make testing quick and easy
+You should not have to touch any other config files. I haven't set up mod.io deployment through the batch files for DRGLib, so don't worry about those either
+
+Once you've fixed LocalConfig.ini, you can try the some of the following:
+ - Run QuickTestMod.bat, which will automatically cook DRGLib and run DRG through steam

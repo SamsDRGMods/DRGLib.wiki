@@ -30,6 +30,7 @@ Whether using the full source code or just the Devkit, from here you just need t
 When using the full source you will ALSO need the following folders:
 - Content/UI
 - Source
+- Content/_ModHub
 
 These folders contain dummies of some of the Game's functions and objects, and are required for the full source to allow you to package properly
 

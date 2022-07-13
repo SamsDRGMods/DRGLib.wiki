@@ -78,6 +78,63 @@ Node appearance:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Uncategorized/ValidateLIB_A_MainRefImage.png?raw=true">
 </p>
 
+## CustomSave
+These functions allow for loading and saving of a LIB_SAV_O_CustomSaveObject
+
+### FromString(LIB_SAV_E_HostType)
+
+| Function name | FromString(LIB_SAV_E_HostType) |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Inputs | `String(String)` |
+| Outputs | `Enum(LIB_SAV_E_HostType)` |
+
+Used to convert a string into an enum index for LIB_SAV_E_HostType
+
+### FromString(LIB_SAV_E_PropertyType)
+
+| Function name | FromString(LIB_SAV_E_PropertyType) |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Inputs | `String(String)` |
+| Outputs | `Enum(LIB_SAV_E_PropertyType)` |
+
+Used to convert a string into an enum index for LIB_SAV_E_PropertyType
+
+### LoadFromTextFile
+
+| Function name | LoadFromTextFile |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Inputs | `Location(String)` |
+| Outputs | `Object(LIB_SAV_O_CustomSaveObject reference)`<br/>`Success(Boolean)` Returns true if the save was successfully located and loaded |
+
+Loads a custom save object from the disk
+
+### SaveToTextFile
+
+| Function name | SaveToTextFile |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Inputs | `SaveObject(LIB_SAV_O_CustomSaveObject reference)` |
+| Outputs | `Success(Boolean)` Returns true if the save was successfully saved to disk |
+
+Saves a custom save object to the disk. Uses the location defined inside the save object
+
+### UpdateSaveObject
+
+| Function name | UpdateSaveObject |
+| --- | --- |
+| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Inputs | `Base(LIB_SAV_O_CustomSaveObject reference)`<br/>`New(LIB_SAV_O_CustomSaveObject reference)`<br/>`CullUnusedOldValues(Boolean)` If true, remove all properties from base that did not exist in new<br/>`EnforceNewSettingsOptions(Boolean)` When true, replaces all settings options from base with the options from new <br/>`EnforceNewLimits(Boolean)` When true, forces the limits for integers and floats to match the limits from new |
+| Outputs | `ReturnValue(LIB_SAV_O_CustomSaveObject reference)` |
+
+Allows you to update a save to add new properties without losing old values that the user entered. Assembles a new LIB_SAV_O_CustomSaveObject using the values and properties from base wherever possible, falling back to new when required. 
+
+For further details on recommended usage check out the save object tutorial here SaveObjectLink <-todo
+
+**note:** destructively modifies the input objects "base" and "new"
+
 ## DRG
 These functions provide some useful interfacing with Deep Rock Galactic in specific ways
 
@@ -703,6 +760,25 @@ This function allows you to set the current value of the watch. Honestly, I don'
 | Name | Inputs | Description |
 | --- | --- | --- |
 | `RequestNewValue` | `ValueHolder(LIB_DEB_O_ValueHolder Object reference )` | This dispatcher is called by DRGLib when a watch needs to be updated. Will be called once a frame while a watch is in the active debug HUD, or whenever the user requests a dump of all watches |
+
+## LIB_O_TreeViewObject
+
+### Variables
+
+| Variable name | Variable type | Description |
+| --- | --- | --- |
+| HeldObject | Object Reference |  |
+| EntryName | String |  |
+
+### Functions
+
+#### GetDepth
+
+| Function name | GetDepth |
+| --- | --- |
+| Outputs | `Depth(Integer)` |
+
+Gets how "Deep" in the tree this object is. Used mostly to decide on spacing from the left side of a tree view
 
 ## LIB_W_DraggableWindow
 
