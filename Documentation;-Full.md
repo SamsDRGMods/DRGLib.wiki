@@ -531,7 +531,7 @@ Similar to DateTimeToString, but for a timespan structure
 
 Node Appearance: 
 <p align="center">
-<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/TimeSpanToStringImage.png?raw=true">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Misc/TimespanToStringImage.png?raw=true">
 </p>
 
 ## Macros
