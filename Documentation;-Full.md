@@ -85,7 +85,7 @@ These functions allow for loading and saving of a LIB_SAV_O_CustomSaveObject
 
 | Function name | FromString(LIB_SAV_E_HostType) |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Function Library | Content/DRGLib/DRGLibSettings/LIB_SAV_F_SaveFunctions |
 | Inputs | `String(String)` |
 | Outputs | `Enum(LIB_SAV_E_HostType)` |
 
@@ -95,7 +95,7 @@ Used to convert a string into an enum index for LIB_SAV_E_HostType
 
 | Function name | FromString(LIB_SAV_E_PropertyType) |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Function Library | Content/DRGLib/DRGLibSettings/LIB_SAV_F_SaveFunctions |
 | Inputs | `String(String)` |
 | Outputs | `Enum(LIB_SAV_E_PropertyType)` |
 
@@ -105,7 +105,7 @@ Used to convert a string into an enum index for LIB_SAV_E_PropertyType
 
 | Function name | LoadFromTextFile |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Function Library | Content/DRGLib/DRGLibSettings/LIB_SAV_F_SaveFunctions |
 | Inputs | `Location(String)` |
 | Outputs | `Object(LIB_SAV_O_CustomSaveObject reference)`<br/>`Success(Boolean)` Returns true if the save was successfully located and loaded |
 
@@ -115,7 +115,7 @@ Loads a custom save object from the disk
 
 | Function name | SaveToTextFile |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Function Library | Content/DRGLib/DRGLibSettings/LIB_SAV_F_SaveFunctions |
 | Inputs | `SaveObject(LIB_SAV_O_CustomSaveObject reference)` |
 | Outputs | `Success(Boolean)` Returns true if the save was successfully saved to disk |
 
@@ -125,7 +125,7 @@ Saves a custom save object to the disk. Uses the location defined inside the sav
 
 | Function name | UpdateSaveObject |
 | --- | --- |
-| Function Library | Content/DRGLib/DRGFunctions/LIB_SAV_F_SaveFunctions |
+| Function Library | Content/DRGLib/DRGLibSettings/LIB_SAV_F_SaveFunctions |
 | Inputs | `Base(LIB_SAV_O_CustomSaveObject reference)`<br/>`New(LIB_SAV_O_CustomSaveObject reference)`<br/>`CullUnusedOldValues(Boolean)` If true, remove all properties from base that did not exist in new<br/>`EnforceNewSettingsOptions(Boolean)` When true, replaces all settings options from base with the options from new <br/>`EnforceNewLimits(Boolean)` When true, forces the limits for integers and floats to match the limits from new |
 | Outputs | `ReturnValue(LIB_SAV_O_CustomSaveObject reference)` |
 
@@ -328,6 +328,76 @@ Node Appearance:
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Input/RemapCustomActionMappingImage.png?raw=true">
 </p>
 
+## JSON > Translations
+
+This category is for functions that translate to and from JSON objects, for when you need that sort of thing
+
+## JSON
+
+### CreateJSONStream
+
+| Function name | CreateJSONStream |
+| --- | --- |
+| Function Library | Content/DRGLib/JSON/LIB_F_JSON |
+| Inputs | `Outer(Object object reference)`<br/>`SourceString(String)` |
+| Outputs | `Return(LIB_JSON_O_Stream reference))` |
+
+**This node is intended for internal usage**
+
+Generates and populates a LIB_JSON_O_Stream, which is integral to the FromString function. Other than that it isn't much use
+
+### DeepEquals
+
+| Function name | DeepEquals |
+| --- | --- |
+| Function Library | Content/DRGLib/JSON/LIB_F_JSON |
+| Inputs | `A(LIB_JSON_O_Value object reference)`<br/>`b(LIB_JSON_O_Value object reference)` |
+| Outputs | `Equal(Boolean)` |
+
+Compares two JSON objects and tests if they contain equal values
+
+When fed a value containing further values, also tests contained values
+
+### Make*
+
+| Function name | Make* |
+| --- | --- |
+| Function Library | Content/DRGLib/JSON/LIB_F_JSON |
+| Inputs | `Value(Changes depending on which make node is being used)`<br/>`Outer(Object reference)` |
+| Outputs | `Return(LIB_JSON_O_Value object reference)` |
+
+This family of nodes allows for generating and populating a new JSON value object. It encompasses the following functions:
+
+- MakeArray
+- MakeBoolean
+- MakeEmpty
+  - Slightly different, requests a type and does not populate the value
+- MakeNull
+  - Does not request a value, and generates an object of type null
+- MakeNumber
+- MakeObject
+- MakeString
+
+### NewSortOrder
+
+| Function name | NewSortOrder |
+| --- | --- |
+| Function Library | Content/DRGLib/JSON/LIB_F_JSON |
+| Inputs | `Outer(Object reference)`<br/>`SortOrder(Array of Strings)` |
+| Outputs | `Return(LIB_JSON_O_SortOrder object reference)` |
+
+Uses an array of strings to generate a sort order, Which is used in conjunction with a SortOrders object inside LIB_JSON_O_Value's ToString functions
+
+### NewSortOrdersFromMap
+
+| Function name | NewSortOrdersFromMap |
+| --- | --- |
+| Function Library | Content/DRGLib/JSON/LIB_F_JSON |
+| Inputs | `Outer(Object reference)`<br/>`SortOrder(Map of LIB_JSON_O_Value object references to LIB_JSON_O_SortOrder object references)` |
+| Outputs | `Return(LIB_JSON_O_SortOrder object reference)` |
+
+Used to generate a new sort orders object, the object defining how to sort a LIB_JSON_O_Value when using the ToString methods it has
+
 ## Log
 
 ### AddLogEntry
@@ -468,6 +538,21 @@ Node Appearance:
 
 Macros are distinctly different from function libraries, but serve a similar purpose so I'm putting them here
 
+### EnumToStringArray
+
+| Function name | EnumToStringArray |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_M_BasicMacros |
+| Inputs | `ResetArray(Exec)` Empties the stored array<br/>`LoopBody(Exec)`<br/>`EnumValue(String)` |
+| Outputs | `PostReset(Exec)`<br/>`Variable(Array of Strings)` |
+
+When used in concert with a ForEach\<EnumName\>, allows for easy generation of a string array containing the name of each enum entry. Useful for populating a combobox with enum values
+
+Node Usage: 
+<p align="center">
+<img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Macros/EnumToStringArrayUsage.png?raw=true">
+</p>
+
 ### FindObjectWithClass
 
 | Function name | FindObjectWithClass |
@@ -482,6 +567,36 @@ Node Usage:
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Macros/FindObjectWithClassUsage.png?raw=true">
 </p>
+
+### SelectUsingExecLine
+
+| Function name | SelectUsingExecLine |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_M_BasicMacros |
+| Inputs | `PickA(Exec)`<br/>`PickB(Exec)`<br/>`A(Wildcard)`<br/>`B(WildCard)` |
+| Outputs | `then(exec)`<br/>`Output(Wildcard)` |
+
+Similar to a normal select node, but allows for picking based on execution lines
+
+### StoreTempArray
+
+| Function name | StoreTempArray |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_M_BasicMacros |
+| Inputs | `InValue(Array of wildcards)` |
+| Outputs | `OutValue(Array of wildcards)` |
+
+Temporarily stores a variable using macro "local variable" nodes. Recommended for very short term uses, just use a normal variable if you can't fit it all on one screen
+
+### StoreTempVariable
+
+| Function name | StoreTempVariable |
+| --- | --- |
+| Function Library | Content/DRGLib/Main/LIB_M_BasicMacros |
+| Inputs | `InValue(wildcard)` |
+| Outputs | `OutValue(wildcard)` |
+
+Temporarily stores a variable using macro "local variable" nodes. Recommended for very short term uses, just use a normal variable if you can't fit it all on one screen
 
 ### WaitForWidgetsReady
 
@@ -623,6 +738,18 @@ Node Appearance:
 <p align="center">
 <img src="https://github.com/SamsDRGMods/WikiMedia/blob/main/DRGLib/FullDocs/FunctionLibs/Sort/StringQuickSortImage.png?raw=true">
 </p>
+
+## Trace
+
+## LineTraceByChannel(Niagara)
+
+| Function name | LineTraceByChannel(Niagara) |
+| --- | --- |
+| Function Library | Content/DRGLib/TraceFunctions/LIB_F_LineTrace |
+| Inputs | `Start(Vector)`<br/>`End(Vector)`<br/>`TraceChannel(ETraceTypeQuery Enum)`<br/>`TraceComplex(Boolean)`<br/>`ActorsToIgnore(Array of Actor object references)`<br/>`DrawDebugType(EDrawDebugTrace Enum)`<br/>`IgnoreSelf(Boolean)`<br/>`TraceColor(LinearColor structure)`<br/>`TraceHitColor(LinearColor structure)`<br/>`DrawTime(Float)` |
+| Outputs | `OutHit(HitResult structure)`<br/>`ReturnValue(Boolean)` |
+
+This function works similarly to the default UE linetrace function, but allows for debug visualizations ingame. 
 
 ## Watches
 
