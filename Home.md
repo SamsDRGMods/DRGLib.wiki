@@ -1,7 +1,3 @@
 Welcome to the DRGLib wiki!
 
-- If you want to use DRGLib to help make a mod, check out the [tutorial](https://github.com/SamsDRGMods/DRGLib/wiki/Tutorial;-Using-DRGLib-in-your-mod)
-- Visit the [Docs page](https://github.com/SamsDRGMods/DRGLib/wiki/Documentation;-Full) for an explanation of how each function, object, and interface for DRGLib is used
-
-
- If you find an error in the wiki, please place an issue using the documentation tag
+You shouldn't be here anymore, documentation is at https://samsdrgmods.github.io/DRGLib/
